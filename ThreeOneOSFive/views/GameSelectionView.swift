@@ -113,12 +113,26 @@ struct ParticleFieldBackground: View {
             ZStack {
                 LinearGradient(
                     colors: [
-                        Color(red: 0.018, green: 0.018, blue: 0.018),
-                        Color(red: 0.032, green: 0.032, blue: 0.032),
-                        .black
+                        Color(red: 0.055, green: 0.018, blue: 0.105),
+                        Color(red: 0.040, green: 0.012, blue: 0.072),
+                        Color(red: 0.075, green: 0.012, blue: 0.045)
                     ],
                     startPoint: .topLeading,
                     endPoint: .bottomTrailing
+                )
+
+                RadialGradient(
+                    colors: [AppTheme.accent.opacity(0.16), .clear],
+                    center: .topLeading,
+                    startRadius: 10,
+                    endRadius: 440
+                )
+
+                RadialGradient(
+                    colors: [AppTheme.secondaryAccent.opacity(0.14), .clear],
+                    center: .bottomTrailing,
+                    startRadius: 8,
+                    endRadius: 390
                 )
 
                 TimelineView(.animation(minimumInterval: reduceMotion ? 1.0 / 10.0 : 1.0 / 30.0)) { timeline in
@@ -167,7 +181,7 @@ struct ParticleFieldBackground: View {
                 let opacity = Double(0.14 * (1 - distance / maxDistance))
                 context.stroke(
                     path,
-                    with: .color(Color(red: 0.62, green: 0.64, blue: 0.66).opacity(opacity)),
+                    with: .color(AppTheme.secondaryAccent.opacity(opacity * 1.35)),
                     lineWidth: 0.55
                 )
             }
@@ -187,7 +201,7 @@ struct ParticleFieldBackground: View {
             context.fill(
                 dot,
                 with: .color(
-                    Color(red: 0.72, green: 0.74, blue: 0.76)
+                    AppTheme.secondaryAccent
                         .opacity((index.isMultiple(of: 4) ? 0.52 : 0.26) * twinkle)
                 )
             )

@@ -3,20 +3,20 @@ import UIKit
 import CryptoKit
 
 enum AppTheme {
-    // Superfícies neutras em grafite; os acentos de estado continuam reservados a feedback funcional.
-    static let accent = Color(red: 0.36, green: 0.43, blue: 0.54)
-    static let secondaryAccent = Color(red: 0.66, green: 0.68, blue: 0.72)
-    static let cyberBlue = Color(red: 0.48, green: 0.56, blue: 0.68)
-    static let rgbRed = Color(red: 0.88, green: 0.08, blue: 0.12)
+    // Tema roxo escuro com acentos rubi para destaques e brilhos.
+    static let accent = Color(red: 0.62, green: 0.34, blue: 0.98)
+    static let secondaryAccent = Color(red: 0.96, green: 0.18, blue: 0.32)
+    static let cyberBlue = Color(red: 0.52, green: 0.34, blue: 0.90)
+    static let rgbRed = Color(red: 0.98, green: 0.14, blue: 0.30)
     // Mantido pelo nome legado; estados positivos usam azul, sem verde na UI.
     static let rgbGreen = Color(red: 0.30, green: 0.64, blue: 1.00)
-    static let pageBackground = Color(red: 0.008, green: 0.009, blue: 0.011)
-    static let consoleBackground = Color(red: 0.020, green: 0.021, blue: 0.024)
-    static let referenceCard = Color(red: 0.040, green: 0.041, blue: 0.045)
-    static let controlSurface = Color(red: 0.068, green: 0.070, blue: 0.075)
-    static let rgbGradient = LinearGradient(colors: [Color(red: 0.18, green: 0.19, blue: 0.21), Color(red: 0.085, green: 0.088, blue: 0.095)], startPoint: .leading, endPoint: .trailing)
+    static let pageBackground = Color(red: 0.035, green: 0.014, blue: 0.065)
+    static let consoleBackground = Color(red: 0.047, green: 0.017, blue: 0.080)
+    static let referenceCard = Color(red: 0.060, green: 0.024, blue: 0.098)
+    static let controlSurface = Color(red: 0.084, green: 0.030, blue: 0.128)
+    static let rgbGradient = LinearGradient(colors: [Color(red: 0.43, green: 0.18, blue: 0.82), Color(red: 0.68, green: 0.07, blue: 0.24)], startPoint: .leading, endPoint: .trailing)
     static let panelGradient = LinearGradient(colors: [referenceCard, consoleBackground], startPoint: .topLeading, endPoint: .bottomTrailing)
-    static let signalEdge = LinearGradient(colors: [Color.white.opacity(0.16), Color.white.opacity(0.04), Color.white.opacity(0.12)], startPoint: .leading, endPoint: .trailing)
+    static let signalEdge = LinearGradient(colors: [secondaryAccent.opacity(0.28), accent.opacity(0.10), secondaryAccent.opacity(0.22)], startPoint: .leading, endPoint: .trailing)
     static let pageInset: CGFloat = 16
     static let rowIconSize: CGFloat = 17
     static let rowIconFrame: CGFloat = 28

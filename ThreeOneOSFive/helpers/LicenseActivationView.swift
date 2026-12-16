@@ -1,5 +1,6 @@
 import SwiftUI
 import UIKit
+import ImageIO
 
 struct LicenseActivationView: View {
     @ObservedObject var manager: LicenseManager
@@ -11,7 +12,7 @@ struct LicenseActivationView: View {
     @State private var pasteFeedback: String?
     @FocusState private var keyFocused: Bool
 
-    private let accent = Color(red: 0.70, green: 0.72, blue: 0.74)
+    private let accent = AppTheme.accent
 
     var body: some View {
         ZStack {
@@ -24,15 +25,13 @@ struct LicenseActivationView: View {
                     VStack(spacing: 12) {
                         ZStack {
                             Circle()
-                                .fill(accent.opacity(0.10))
+                                .fill(accent.opacity(0.16))
                                 .frame(width: 90, height: 90)
-                                .overlay(Circle().stroke(accent.opacity(0.26), lineWidth: 1))
-                            Image("GH777")
-                                .resizable()
-                                .scaledToFit()
+                                .overlay(Circle().stroke(AppTheme.secondaryAccent.opacity(0.42), lineWidth: 1))
+                            AnimatedGIFLogo()
                                 .frame(width: 70, height: 58)
                                 .accessibilityLabel("GH777")
-                                .shadow(color: accent.opacity(0.18), radius: 16, y: 4)
+                                .shadow(color: AppTheme.secondaryAccent.opacity(0.28), radius: 16, y: 4)
                         }
 
                         VStack(spacing: 6) {
@@ -152,8 +151,8 @@ struct LicenseActivationView: View {
         }
         .padding(20)
         .frame(maxWidth: 420)
-        .background(Color.white.opacity(0.055), in: RoundedRectangle(cornerRadius: 23, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 23, style: .continuous).stroke(.white.opacity(0.14), lineWidth: 1))
+        .background(AppTheme.referenceCard.opacity(0.92), in: RoundedRectangle(cornerRadius: 23, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 23, style: .continuous).stroke(AppTheme.signalEdge, lineWidth: 1))
     }
 
     private var keyEntryCard: some View {
@@ -200,8 +199,8 @@ struct LicenseActivationView: View {
                 }
                 .padding(.horizontal, 13)
                 .frame(minHeight: 54)
-                .background(.white.opacity(0.055), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-                .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).stroke(.white.opacity(0.14), lineWidth: 1))
+                .background(AppTheme.controlSurface.opacity(0.72), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).stroke(accent.opacity(0.30), lineWidth: 1))
             }
 
             Toggle(isOn: $manager.rememberKey) {
@@ -245,8 +244,8 @@ struct LicenseActivationView: View {
         }
         .padding(20)
         .frame(maxWidth: 420)
-        .background(Color(red: 0.055, green: 0.055, blue: 0.055).opacity(0.94), in: RoundedRectangle(cornerRadius: 23, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 23, style: .continuous).stroke(.white.opacity(0.14), lineWidth: 1))
+        .background(AppTheme.referenceCard.opacity(0.96), in: RoundedRectangle(cornerRadius: 23, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 23, style: .continuous).stroke(AppTheme.secondaryAccent.opacity(0.30), lineWidth: 1))
     }
 
     private func pasteKey() {
@@ -269,5 +268,36 @@ struct LicenseActivationView: View {
         if !manager.isBusy {
             activationPending = false
         }
+    }
+}
+
+private struct AnimatedGIFLogo: UIViewRepresentable {
+    func makeUIView(context: Context) -> UIImageView {
+        let imageView = UIImageView()
+        imageView.contentMode = .scaleAspectFit
+
+        if let url = Bundle.main.url(forResource: "GH777-animated", withExtension: "gif"),
+           let source = CGImageSourceCreateWithURL(url as CFURL, nil) {
+            let frames = (0..<CGImageSourceGetCount(source)).compactMap { index -> UIImage? in
+                guard let frame = CGImageSourceCreateImageAtIndex(source, index, nil) else { return nil }
+                return UIImage(cgImage: frame)
+            }
+            if !frames.isEmpty {
+                imageView.animationImages = frames
+                imageView.animationDuration = Double(frames.count) / 4.0
+                imageView.animationRepeatCount = 0
+                imageView.startAnimating()
+                return imageView
+            }
+        }
+
+        imageView.image = UIImage(named: "GH777")
+        return imageView
+    }
+
+    func updateUIView(_ uiView: UIImageView, context: Context) {}
+
+    static func dismantleUIView(_ uiView: UIImageView, coordinator: ()) {
+        uiView.stopAnimating()
     }
 }

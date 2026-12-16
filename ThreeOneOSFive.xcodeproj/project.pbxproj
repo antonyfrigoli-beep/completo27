@@ -73,6 +73,7 @@
 		3105L200 /* FilzaLicense.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3105L100; };
 		3105A211 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3105A031; };
 		3105V200 /* ProxySystem.png in Resources */ = {isa = PBXBuildFile; fileRef = 3105V100; };
+		CFC30AB7105F469ABAEE254D /* GH777-animated.gif in Resources */ = {isa = PBXBuildFile; fileRef = C5133F0C6BDD42DDB2B4FAC3; };
 
 
 
@@ -256,6 +257,7 @@
 		F12200000000000000000103 /* WorseQueryAccess.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorseQueryAccess.swift; sourceTree = "<group>"; };
 		A1F77311F8634E318B83686D /* CalculadoraIPhoneView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalculadoraIPhoneView.swift; sourceTree = "<group>"; };
 		D8F418C89FE544819CD1A07B /* GameSelectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameSelectionView.swift; sourceTree = "<group>"; };
+		C5133F0C6BDD42DDB2B4FAC3 /* GH777-animated.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = "GH777-animated.gif"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 	/* Begin PBXFrameworksBuildPhase section */
@@ -297,6 +299,7 @@
 				3105A120 /* Localizable.strings */,
 				3105A031 /* Assets.xcassets */,
 				3105V100 /* ProxySystem.png */,
+				C5133F0C6BDD42DDB2B4FAC3 /* GH777-animated.gif */,
 				FGO_NORMAL_REF /* ff_normal_original */,
 				FGO_MAX_REF /* ff_max_original */,
 			);
@@ -522,6 +525,7 @@
 				3105P215,
 				3105P216,
 				3105V200,
+				CFC30AB7105F469ABAEE254D,
 				6FB65AE0BECF428F99323894,
 				FGO_NORMAL_BUILD,
 				FGO_MAX_BUILD,
