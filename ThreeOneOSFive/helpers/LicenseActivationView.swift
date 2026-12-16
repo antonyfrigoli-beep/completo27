@@ -1,6 +1,5 @@
 import SwiftUI
 import UIKit
-import ImageIO
 
 struct LicenseActivationView: View {
     @ObservedObject var manager: LicenseManager
@@ -11,6 +10,7 @@ struct LicenseActivationView: View {
     @State private var activationPending = false
     @State private var pasteFeedback: String?
     @FocusState private var keyFocused: Bool
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private let accent = AppTheme.accent
 
@@ -28,7 +28,7 @@ struct LicenseActivationView: View {
                                 .fill(accent.opacity(0.16))
                                 .frame(width: 90, height: 90)
                                 .overlay(Circle().stroke(AppTheme.secondaryAccent.opacity(0.42), lineWidth: 1))
-                            AnimatedGIFLogo()
+                            AnimatedGIFView(resourceName: "GH777-animated", contentMode: .scaleAspectFit, framesPerSecond: 4, isAnimated: !reduceMotion, fallbackImageName: "GH777")
                                 .frame(width: 70, height: 58)
                                 .accessibilityLabel("GH777")
                                 .shadow(color: AppTheme.secondaryAccent.opacity(0.28), radius: 16, y: 4)
@@ -268,36 +268,5 @@ struct LicenseActivationView: View {
         if !manager.isBusy {
             activationPending = false
         }
-    }
-}
-
-private struct AnimatedGIFLogo: UIViewRepresentable {
-    func makeUIView(context: Context) -> UIImageView {
-        let imageView = UIImageView()
-        imageView.contentMode = .scaleAspectFit
-
-        if let url = Bundle.main.url(forResource: "GH777-animated", withExtension: "gif"),
-           let source = CGImageSourceCreateWithURL(url as CFURL, nil) {
-            let frames = (0..<CGImageSourceGetCount(source)).compactMap { index -> UIImage? in
-                guard let frame = CGImageSourceCreateImageAtIndex(source, index, nil) else { return nil }
-                return UIImage(cgImage: frame)
-            }
-            if !frames.isEmpty {
-                imageView.animationImages = frames
-                imageView.animationDuration = Double(frames.count) / 4.0
-                imageView.animationRepeatCount = 0
-                imageView.startAnimating()
-                return imageView
-            }
-        }
-
-        imageView.image = UIImage(named: "GH777")
-        return imageView
-    }
-
-    func updateUIView(_ uiView: UIImageView, context: Context) {}
-
-    static func dismantleUIView(_ uiView: UIImageView, coordinator: ()) {
-        uiView.stopAnimating()
     }
 }

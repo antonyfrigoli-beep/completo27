@@ -1,6 +1,7 @@
 import SwiftUI
 import UIKit
 import CryptoKit
+import ImageIO
 
 enum AppTheme {
     // Tema roxo escuro com acentos rubi para destaques e brilhos.
@@ -125,7 +126,60 @@ struct FilzaBrandMark: View {
     }
 }
 
-struct GlassPanel<Content: View>: View {
+struct AnimatedGIFView: UIViewRepresentable {
+    let resourceName: String
+    let contentMode: UIView.ContentMode
+    var framesPerSecond: Double = 10
+    var isAnimated: Bool = true
+    var fallbackImageName: String? = nil
+
+    func makeUIView(context: Context) -> UIImageView {
+        let imageView = UIImageView()
+        imageView.contentMode = contentMode
+        imageView.clipsToBounds = true
+
+        if let url = Bundle.main.url(forResource: resourceName, withExtension: "gif"),
+           let source = CGImageSourceCreateWithURL(url as CFURL, nil) {
+            let frames = (0..<CGImageSourceGetCount(source)).compactMap { index -> UIImage? in
+                guard let frame = CGImageSourceCreateImageAtIndex(source, index, nil) else { return nil }
+                return UIImage(cgImage: frame)
+            }
+            if !frames.isEmpty {
+                imageView.animationImages = frames
+                imageView.animationDuration = Double(frames.count) / max(framesPerSecond, 1)
+                imageView.animationRepeatCount = 0
+                if isAnimated {
+                    imageView.startAnimating()
+                } else {
+                    imageView.image = frames.first
+                }
+                return imageView
+            }
+        }
+
+        if let fallbackImageName {
+            imageView.image = UIImage(named: fallbackImageName)
+        }
+        return imageView
+    }
+
+    func updateUIView(_ uiView: UIImageView, context: Context) {
+        if isAnimated && uiView.animationImages != nil && !uiView.isAnimating {
+            uiView.startAnimating()
+        } else if !isAnimated {
+            uiView.stopAnimating()
+            if let firstFrame = uiView.animationImages?.first {
+                uiView.image = firstFrame
+            }
+        }
+    }
+
+    static func dismantleUIView(_ uiView: UIImageView, coordinator: ()) {
+        uiView.stopAnimating()
+    }
+}
+
+struct GlassPanel<Content: View> {
     let title: String
     let icon: String
     let accentColor: Color

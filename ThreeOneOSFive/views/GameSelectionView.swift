@@ -109,13 +109,22 @@ struct ParticleFieldBackground: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
-        GeometryReader { _ in
+        GeometryReader { proxy in
             ZStack {
+                AnimatedGIFView(
+                    resourceName: "GH777-background",
+                    contentMode: .scaleAspectFill,
+                    framesPerSecond: 4,
+                    isAnimated: !reduceMotion
+                )
+                .frame(width: proxy.size.width, height: proxy.size.height)
+                .clipped()
+
                 LinearGradient(
                     colors: [
-                        Color(red: 0.055, green: 0.018, blue: 0.105),
-                        Color(red: 0.040, green: 0.012, blue: 0.072),
-                        Color(red: 0.075, green: 0.012, blue: 0.045)
+                        AppTheme.pageBackground.opacity(0.54),
+                        AppTheme.consoleBackground.opacity(0.48),
+                        Color(red: 0.075, green: 0.012, blue: 0.045).opacity(0.62)
                     ],
                     startPoint: .topLeading,
                     endPoint: .bottomTrailing
